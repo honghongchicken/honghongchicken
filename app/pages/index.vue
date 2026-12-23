@@ -418,7 +418,8 @@ useHead({
             <iframe
               :src="mapEmbedUrl"
               title="哄哄香甕缸雞 Google 地圖位置"
-              loading="lazy"
+              width="100%"
+              height="260"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
             />
