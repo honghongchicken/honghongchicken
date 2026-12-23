@@ -12,8 +12,6 @@ const fullAddress = a.street ? `${a.city}${a.district}${a.street}` : ''
 const mapUrl =
   store.googleMapsUrl ||
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${store.name} ${fullAddress}`)}`
-const mapEmbedUrl =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.3803257394!2d120.3855735!3d22.5648704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e1cf9b6c17723%3A0x346686d1931eee63!2z5ZOE5ZOE6aaZ55SV57y46Zue!5e0!3m2!1szh-TW!2stw!4v1700000000000!5m2!1szh-TW!2stw'
 
 const featuredDishes = menu.filter(d => d.featured)
 const categoryOrder: DishCategory[] = ['古早味主食', '人氣熱炒', '時蔬與湯品']
@@ -415,15 +413,27 @@ useHead({
           </address>
           <p class="store-landmark">{{ a.landmark }}</p>
 
-          <div class="map-frame">
-            <iframe
-              :src="mapEmbedUrl"
-              title="哄哄香甕缸雞 Google 地圖位置"
+          <a
+            class="map-frame"
+            :href="mapUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="在 Google 地圖開啟哄哄香甕缸雞位置與導航"
+          >
+            <NuxtImg
+              v-bind="media.mapLocation"
+              class="map-img"
+              format="webp"
+              sizes="92vw md:640px"
+              densities="1x 2x"
               loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
             />
-          </div>
+            <span class="map-pin-badge">
+              <strong>{{ store.name }}</strong>
+              <small>{{ a.street }}</small>
+            </span>
+            <span class="map-open-hint">點擊開啟導航 ↗</span>
+          </a>
 
           <div class="external-links">
             <a v-if="fullAddress" class="btn btn--primary" :href="mapUrl" target="_blank" rel="noopener noreferrer">
