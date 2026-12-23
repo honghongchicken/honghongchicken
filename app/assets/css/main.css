@@ -951,22 +951,67 @@ h2::after {
 
 .map-frame {
   position: relative;
+  display: block;
   width: 100%;
-  height: 260px;
+  height: 240px;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-warm);
   background: var(--paper);
   margin-bottom: 18px;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
 }
 
-.map-frame iframe {
-  position: absolute;
-  inset: 0;
+.map-img {
   width: 100%;
   height: 100%;
-  border: 0;
-  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.map-frame:hover .map-img {
+  transform: scale(1.03);
+}
+
+.map-pin-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(34, 11, 7, 0.9);
+  border: 1px solid rgba(217, 169, 78, 0.45);
+  color: var(--paper);
+  line-height: 1.25;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.map-pin-badge strong {
+  font: 700 0.86rem/1.2 var(--serif);
+  color: var(--gold);
+}
+
+.map-pin-badge small {
+  font-size: 0.74rem;
+  color: rgba(247, 240, 228, 0.85);
+}
+
+.map-open-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.94);
+  color: var(--clay);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
 
 .external-links {
