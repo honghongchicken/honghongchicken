@@ -1,0 +1,56 @@
+:root {
+  --clay: #5a1f16; --clay-deep: #2f100b; --ember: #d9641e; --gold: #ffd21f;
+  --paper: #f7efe2; --ink: #2b1a14;
+  --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif;
+  --sans: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+.wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+.nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; padding: 10px 20px; background: var(--clay-deep); color: var(--paper); border-bottom: 1px solid #ffffff1f; }
+.nav a { text-decoration: none; }
+.brand { font: 700 1.15rem var(--serif); color: var(--gold); }
+.nav nav { display: flex; gap: 18px; font-size: .95rem; }
+.hero { color: var(--paper); background: radial-gradient(90% 70% at 75% 100%, #d9641e59, transparent 70%), linear-gradient(170deg, var(--clay) 30%, var(--clay-deep)); padding: 56px 0 64px; }
+.hero-grid { display: grid; gap: 32px; align-items: center; text-align: center; }
+.wordmark { width: min(560px, 100%); }
+.slogan { font: 700 clamp(1.4rem, 5vw, 2rem) var(--serif); letter-spacing: .12em; margin: 12px 0 4px; }
+.tags { opacity: .85; margin-bottom: 24px; }
+.rooster { width: min(380px, 70%); margin-inline: auto; filter: drop-shadow(0 18px 24px #0007); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn { padding: 12px 24px; border-radius: 999px; background: var(--gold); color: var(--clay-deep); font-weight: 700; text-decoration: none; border: 2px solid var(--gold); }
+.btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
+.btn:hover { filter: brightness(1.1); }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+.block { padding-block: 64px; }
+h2 { font: 700 clamp(1.6rem, 5vw, 2.2rem)/1.4 var(--serif); color: var(--clay); text-align: center; margin-bottom: 16px; }
+h2::after { content: ""; display: block; width: 56px; height: 3px; background: var(--ember); margin: 12px auto 0; }
+h3 { font: 700 1.2rem var(--serif); color: var(--clay); }
+.lead { text-align: center; max-width: 36em; margin: 0 auto 32px; }
+.urns { display: block; width: min(605px, 100%); margin: 0 auto 32px; border-radius: 12px; box-shadow: 0 16px 40px #2f100b40; }
+.cards { list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cards li { background: #fffaf2; border-top: 3px solid var(--ember); border-radius: 8px; padding: 20px; box-shadow: 0 4px 16px #2f100b14; }
+.price { color: var(--ember); font-weight: 700; }
+.band { background: #ecdfca; }
+.info { display: grid; gap: 32px; text-align: center; }
+dt { font-weight: 700; color: var(--clay); }
+dd { margin-bottom: 16px; }
+address { font: 700 1.25rem var(--serif); font-style: normal; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 8px 0 24px; }
+#info .btn.ghost { color: var(--clay); }
+details { border-bottom: 1px solid #5a1f1630; padding: 14px 0; }
+summary { cursor: pointer; font-weight: 700; }
+footer { background: var(--clay-deep); color: var(--paper); text-align: center; padding: 32px 20px; }
+.callbar { position: fixed; inset: auto 12px 12px; z-index: 20; text-align: center; padding: 12px; border-radius: 999px; background: var(--gold); color: var(--clay-deep); font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px #0005; }
+@media (max-width: 767px) { footer { padding-bottom: 88px; } }
+@media (min-width: 768px) {
+  .hero-grid { grid-template-columns: 1.3fr 1fr; }
+  .info { grid-template-columns: 1fr 1fr; align-items: center; }
+  .callbar { display: none; }
+}
+.menu-note { margin: 24px auto 0; }
+.storefront { width: min(816px, 100%); }
