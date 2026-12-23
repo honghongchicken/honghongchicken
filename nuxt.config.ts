@@ -9,9 +9,20 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'zh-Hant-TW' },
-      meta: [{ name: 'theme-color', content: '#4a1a12' }],
+      meta: [
+        { name: 'theme-color', content: '#240b07' },
+        { name: 'format-detection', content: 'telephone=no' },
+      ],
+      link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap',
+        },
+      ],
     },
   },
-  image: { quality: 80 },
+  image: { quality: 85 },
   nitro: { prerender: { crawlLinks: true, routes: ['/'] } },
 })
