@@ -233,7 +233,7 @@ useHead({
               v-bind="media.wordmark"
               class="wordmark"
               format="webp"
-              sizes="90vw md:520px"
+              sizes="480px md:520px"
               densities="1x 2x"
               preload
               fetchpriority="high"
@@ -265,7 +265,7 @@ useHead({
               v-bind="media.rooster"
               class="rooster"
               format="webp"
-              sizes="65vw md:380px"
+              sizes="320px md:380px"
               densities="1x 2x"
               preload
             />
@@ -324,17 +324,14 @@ useHead({
       </div>
     </section>
 
-    <!-- 2027 跨年桌菜與春節團圓年菜行銷專區（版本 A：保留原設計供對比） -->
-    <section id="festive" class="festive-section" aria-labelledby="festive-heading">
+    <!-- 2027 跨年桌菜與春節團圓席（台式宴席紅帖紙本菜譜＋純 CSS 零 JS 檔期切換） -->
+    <section id="festive" class="banquet-paper-section" aria-labelledby="festive-heading">
       <div class="wrap block">
-        <p class="preview-version-tag preview-version-tag--dark">版本 A｜現代深色卡片切換版（現有保留）</p>
-        <div class="section-head festive-head">
-          <span class="festive-kicker">2027 LIMITED BANQUET・熱烈預訂中</span>
-          <h2 id="festive-heading">2027 跨年桌菜・春節圍爐團圓席</h2>
-          <p class="lead">
-            歲末迎新與農曆金羊年團圓首選！原木柴燒招牌甕缸雞領銜澎湃海陸辦桌，十人圍桌輕鬆開席，席次有限敬請提前來電訂桌。
-          </p>
-        </div>
+        <header class="paper-section-head">
+          <span class="paper-seal" aria-hidden="true">貳零貳柒</span>
+          <h2 id="festive-heading">2027 跨年・春節圍爐宴席菜譜</h2>
+          <p>原木柴燒現烤出爐・十人圓桌合菜・大坪頂附設停車場</p>
+        </header>
 
         <div class="festive-tabs">
           <input
@@ -362,144 +359,131 @@ useHead({
           <div class="festive-panels">
             <div
               v-for="ev in festiveEvents"
-              :key="ev.id"
+              :key="`panel-${ev.id}`"
               class="festive-panel"
             >
-              <!-- 2027 專屬吉祥話橫幅 -->
-              <div class="blessing-banner">
-                <span class="blessing-tag">{{ ev.period }}</span>
-                <h3>{{ ev.blessingTitle }}</h3>
-                <p>{{ ev.blessing }}</p>
-              </div>
-
-              <!-- 雙方案對比價目卡 -->
-              <div class="festive-grid">
-                <article
-                  v-for="plan in ev.plans"
-                  :key="plan.id"
-                  class="festive-card"
-                  :class="{ 'festive-card--featured': plan.featured }"
-                >
-                  <div class="festive-card-top">
-                    <div class="festive-card-badges">
-                      <span v-if="plan.badge" class="festive-badge">{{ plan.badge }}</span>
-                      <span class="festive-servings">{{ plan.servings }}</span>
+              <article
+                class="menu-sheet"
+                :class="{ 'menu-sheet--cny': ev.id === 'cny2027' }"
+              >
+                <div class="menu-sheet-inner">
+                  <!-- 帖頭 -->
+                  <header class="sheet-header">
+                    <div class="sheet-meta-row">
+                      <span class="sheet-period">{{ ev.period }}</span>
+                      <span class="sheet-pax">適合人數：10人</span>
                     </div>
-                    <h4>{{ plan.tier }}</h4>
-                    <p class="festive-highlight">{{ plan.highlight }}</p>
-                  </div>
+                    <h3 class="sheet-title">{{ ev.title }}</h3>
+                    <p class="sheet-blessing-title">{{ ev.blessingTitle }}</p>
+                    <p class="sheet-blessing-body">{{ ev.blessing }}</p>
+                  </header>
 
-                  <div class="festive-price-box">
-                    <div class="festive-price-row">
-                      <span class="festive-price-label">每桌</span>
-                      <strong class="festive-price">{{ plan.priceDisplay }}</strong>
-                      <span class="festive-dish-count">{{ plan.dishCount }}</span>
-                    </div>
-                    <p v-if="plan.serviceChargeNote" class="festive-service-note">
-                      ※ {{ plan.serviceChargeNote }}
-                    </p>
-                  </div>
-
-                  <ol class="festive-dish-list">
-                    <li v-for="(dish, dIdx) in plan.dishes" :key="dish">
-                      <span class="festive-dish-num">{{ String(dIdx + 1).padStart(2, '0') }}</span>
-                      <span>{{ dish }}</span>
-                    </li>
-                  </ol>
-
-                  <div class="festive-card-cta">
-                    <a
-                      class="btn"
-                      :class="plan.featured ? 'btn--primary' : 'btn--ghost-dark'"
-                      :href="`tel:${store.phones[0]!.tel}`"
+                  <!-- 精裝書本式菜單（手機：3D 翻頁單頁書本；桌機：左右對開精裝書本） -->
+                  <div class="menu-book-wrap">
+                    <input
+                      :id="`flip-${ev.id}`"
+                      type="checkbox"
+                      class="book-flip-input"
                     >
-                      立即預訂 {{ plan.priceDisplay }} 桌菜（{{ store.phones[0]!.label }}）
-                    </a>
-                  </div>
-                </article>
-              </div>
 
-              <p class="festive-notice">
-                {{ ev.notice }}
-              </p>
+                    <!-- 手機版書頁快捷切換書籤 -->
+                    <div class="book-mobile-nav" aria-label="翻閱桌菜書頁">
+                      <label :for="`flip-${ev.id}`" class="book-tab book-tab--p1">
+                        <span>第壹頁</span>
+                        <strong>{{ ev.plans[0]!.priceDisplay }}</strong>
+                      </label>
+                      <label :for="`flip-${ev.id}`" class="book-tab book-tab--p2">
+                        <span>第貳頁</span>
+                        <strong>{{ ev.plans[1]!.priceDisplay }}</strong>
+                      </label>
+                    </div>
+
+                    <div class="menu-book">
+                      <div class="book-spine" aria-hidden="true" />
+                      <div class="book-gutter" aria-hidden="true" />
+
+                      <div class="book-stage">
+                        <!-- 左頁／正面（方案 1） -->
+                        <div class="book-page book-page--front">
+                          <div class="book-page-inner">
+                            <span class="book-page-num" aria-hidden="true">壹</span>
+                            <div class="sheet-col-head">
+                              <div class="sheet-col-name">
+                                <h4>{{ ev.plans[0]!.tier }}</h4>
+                              </div>
+                              <div class="sheet-col-price">
+                                <span class="sheet-unit">每桌</span>
+                                <strong>{{ ev.plans[0]!.price.toLocaleString('zh-TW') }}</strong>
+                                <span class="sheet-currency">元</span>
+                              </div>
+                              <p class="sheet-col-sub">
+                                適合人數：10人・{{ ev.plans[0]!.dishCount }}
+                                <template v-if="ev.plans[0]!.serviceChargeNote">・{{ ev.plans[0]!.serviceChargeNote }}</template>
+                              </p>
+                            </div>
+
+                            <ul class="sheet-dish-list">
+                              <li v-for="dish in ev.plans[0]!.dishes" :key="`p-${ev.plans[0]!.id}-${dish}`">
+                                <span class="sheet-dish-main">{{ splitDish(dish).main }}</span>
+                                <span v-if="splitDish(dish).sub" class="sheet-dish-sub">（{{ splitDish(dish).sub }}）</span>
+                              </li>
+                            </ul>
+
+                            <label :for="`flip-${ev.id}`" class="book-turn-btn book-turn-btn--next">
+                              <span>翻閱下一頁：{{ ev.plans[1]!.tier }}（{{ ev.plans[1]!.priceDisplay }}）</span>
+                              <span class="book-turn-arrow" aria-hidden="true">↻</span>
+                            </label>
+                          </div>
+                        </div>
+
+                        <!-- 右頁／背面（方案 2） -->
+                        <div class="book-page book-page--back">
+                          <div class="book-page-inner">
+                            <span class="book-page-num" aria-hidden="true">貳</span>
+                            <div class="sheet-col-head">
+                              <div class="sheet-col-name">
+                                <h4>{{ ev.plans[1]!.tier }}</h4>
+                                <span v-if="ev.plans[1]!.featured" class="sheet-stamp">主廚推薦</span>
+                              </div>
+                              <div class="sheet-col-price">
+                                <span class="sheet-unit">每桌</span>
+                                <strong>{{ ev.plans[1]!.price.toLocaleString('zh-TW') }}</strong>
+                                <span class="sheet-currency">元</span>
+                              </div>
+                              <p class="sheet-col-sub">
+                                適合人數：10人・{{ ev.plans[1]!.dishCount }}
+                                <template v-if="ev.plans[1]!.serviceChargeNote">・{{ ev.plans[1]!.serviceChargeNote }}</template>
+                              </p>
+                            </div>
+
+                            <ul class="sheet-dish-list">
+                              <li v-for="dish in ev.plans[1]!.dishes" :key="`p-${ev.plans[1]!.id}-${dish}`">
+                                <span class="sheet-dish-main">{{ splitDish(dish).main }}</span>
+                                <span v-if="splitDish(dish).sub" class="sheet-dish-sub">（{{ splitDish(dish).sub }}）</span>
+                              </li>
+                            </ul>
+
+                            <label :for="`flip-${ev.id}`" class="book-turn-btn book-turn-btn--prev">
+                              <span class="book-turn-arrow" aria-hidden="true">↺</span>
+                              <span>翻回上一頁：{{ ev.plans[0]!.tier }}（{{ ev.plans[0]!.priceDisplay }}）</span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 帖尾訂桌條 -->
+                  <footer class="sheet-footer">
+                    <p class="sheet-footnote">{{ ev.notice }}</p>
+                    <a class="sheet-call" :href="`tel:${store.phones[0]!.tel}`">
+                      訂桌專線 {{ store.phones[0]!.label }}
+                    </a>
+                  </footer>
+                </div>
+              </article>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2027 跨年桌菜與春節團圓席（版本 B：台式宴席紅帖・紙本菜譜風，零 AI 模板感） -->
-    <section id="festive-v2" class="banquet-paper-section" aria-labelledby="festive-v2-heading">
-      <div class="wrap block">
-        <p class="preview-version-tag preview-version-tag--light">版本 B｜台式宴席紅帖・紙本菜譜版（新設計）</p>
-
-        <header class="paper-section-head">
-          <span class="paper-seal" aria-hidden="true">貳零貳柒</span>
-          <h2 id="festive-v2-heading">2027 跨年・春節圍爐宴席菜譜</h2>
-          <p>原木柴燒現烤出爐・十人圓桌合菜・大坪頂附設停車場</p>
-        </header>
-
-        <div class="paper-sheets">
-          <article
-            v-for="ev in festiveEvents"
-            :key="`paper-${ev.id}`"
-            class="menu-sheet"
-            :class="{ 'menu-sheet--cny': ev.id === 'cny2027' }"
-          >
-            <div class="menu-sheet-inner">
-              <!-- 帖頭 -->
-              <header class="sheet-header">
-                <div class="sheet-meta-row">
-                  <span class="sheet-period">{{ ev.period }}</span>
-                  <span class="sheet-pax">適合人數：10人</span>
-                </div>
-                <h3 class="sheet-title">{{ ev.title }}</h3>
-                <p class="sheet-blessing-title">{{ ev.blessingTitle }}</p>
-                <p class="sheet-blessing-body">{{ ev.blessing }}</p>
-              </header>
-
-              <!-- 雙席左右對照菜譜（仿真實台菜宴席紅帖） -->
-              <div class="sheet-columns">
-                <div
-                  v-for="plan in ev.plans"
-                  :key="`paper-${plan.id}`"
-                  class="sheet-col"
-                  :class="{ 'sheet-col--highlight': plan.featured }"
-                >
-                  <div class="sheet-col-head">
-                    <div class="sheet-col-name">
-                      <h4>{{ plan.tier }}</h4>
-                      <span v-if="plan.featured" class="sheet-stamp">主廚推薦</span>
-                    </div>
-                    <div class="sheet-col-price">
-                      <span class="sheet-unit">每桌</span>
-                      <strong>{{ plan.price.toLocaleString('zh-TW') }}</strong>
-                      <span class="sheet-currency">元</span>
-                    </div>
-                    <p class="sheet-col-sub">
-                      適合人數：10人・{{ plan.dishCount }}
-                      <template v-if="plan.serviceChargeNote">・{{ plan.serviceChargeNote }}</template>
-                    </p>
-                  </div>
-
-                  <ul class="sheet-dish-list">
-                    <li v-for="dish in plan.dishes" :key="`p-${plan.id}-${dish}`">
-                      <span class="sheet-dish-main">{{ splitDish(dish).main }}</span>
-                      <span v-if="splitDish(dish).sub" class="sheet-dish-sub">（{{ splitDish(dish).sub }}）</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- 帖尾訂桌條 -->
-              <footer class="sheet-footer">
-                <p class="sheet-footnote">{{ ev.notice }}</p>
-                <a class="sheet-call" :href="`tel:${store.phones[0]!.tel}`">
-                  訂桌專線 {{ store.phones[0]!.label }}
-                </a>
-              </footer>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -553,7 +537,7 @@ useHead({
               class="env-slide-img"
               :style="{ objectPosition: slide.position || '50% 50%' }"
               format="webp"
-              sizes="95vw md:1040px"
+              sizes="640px md:1040px"
               loading="lazy"
             />
             <div class="env-slide-overlay" aria-hidden="true" />
@@ -664,7 +648,7 @@ useHead({
                     class="dish-circle-img"
                     :style="{ objectPosition: dish.position }"
                     format="webp"
-                    sizes="44vw md:240px"
+                    sizes="180px md:240px"
                     loading="lazy"
                   />
                 </div>
@@ -755,7 +739,7 @@ useHead({
               v-bind="media.mapLocation"
               class="map-img"
               format="webp"
-              sizes="92vw md:640px"
+              sizes="480px md:640px"
               densities="1x 2x"
               loading="lazy"
             />
