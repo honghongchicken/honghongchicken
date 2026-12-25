@@ -633,9 +633,9 @@ a {
 
 .festive-tab-bar {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  max-width: 620px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  max-width: 780px;
   margin: 0 auto 20px;
   padding: 5px;
   background: #fdf9f1;
@@ -645,10 +645,11 @@ a {
 .festive-tab-btn {
   cursor: pointer;
   text-align: center;
-  padding: 10px 6px;
+  padding: 10px 4px;
   color: #5b4338;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 2px;
   transition: background-color 0.22s ease, color 0.22s ease;
 }
@@ -659,23 +660,25 @@ a {
 }
 
 .festive-tab-btn strong {
-  font: 900 clamp(0.96rem, 3.2vw, 1.12rem)/1.3 var(--serif);
-  letter-spacing: 0.06em;
+  font: 900 clamp(0.84rem, 3vw, 1.08rem)/1.3 var(--serif);
+  letter-spacing: 0.04em;
 }
 
 .festive-tab-btn span {
-  font-size: clamp(0.72rem, 2.5vw, 0.82rem);
+  font-size: clamp(0.66rem, 2.2vw, 0.78rem);
   opacity: 0.88;
 }
 
 #tab-ny2027:checked ~ .festive-tab-bar label[for="tab-ny2027"],
-#tab-cny2027:checked ~ .festive-tab-bar label[for="tab-cny2027"] {
+#tab-cny2027:checked ~ .festive-tab-bar label[for="tab-cny2027"],
+#tab-weekday:checked ~ .festive-tab-bar label[for="tab-weekday"] {
   background: #8a1c13;
   color: #fdf9f1;
 }
 
 #tab-ny2027:checked ~ .festive-tab-bar label[for="tab-ny2027"] span,
-#tab-cny2027:checked ~ .festive-tab-bar label[for="tab-cny2027"] span {
+#tab-cny2027:checked ~ .festive-tab-bar label[for="tab-cny2027"] span,
+#tab-weekday:checked ~ .festive-tab-bar label[for="tab-weekday"] span {
   color: #f6d57a;
   opacity: 1;
 }
@@ -685,7 +688,8 @@ a {
 }
 
 #tab-ny2027:checked ~ .festive-panels .festive-panel:nth-child(1),
-#tab-cny2027:checked ~ .festive-panels .festive-panel:nth-child(2) {
+#tab-cny2027:checked ~ .festive-panels .festive-panel:nth-child(2),
+#tab-weekday:checked ~ .festive-panels .festive-panel:nth-child(3) {
   display: block;
 }
 
@@ -775,6 +779,10 @@ a {
   text-wrap: balance;
 }
 
+.sheet-title-break {
+  display: block;
+}
+
 .sheet-blessing-title {
   display: inline-block;
   font: 700 clamp(0.86rem, 3.6vw, 1.12rem)/1.5 var(--serif);
@@ -815,10 +823,11 @@ a {
 .book-tab {
   cursor: pointer;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 6px;
-  padding: 8px 10px;
+  padding: 9px 8px;
   border: 1px solid rgba(138, 28, 19, 0.28);
   background: #f8f0e2;
   color: #6b5044;
@@ -827,19 +836,19 @@ a {
 }
 
 .book-tab strong {
-  font: 700 0.9rem/1 var(--serif);
+  font: 700 0.9rem/1.2 var(--serif);
 }
 
-/* 預設第壹頁啟用 */
-.book-flip-input:not(:checked) ~ .book-mobile-nav .book-tab--p1,
-.book-flip-input:checked ~ .book-mobile-nav .book-tab--p2 {
+/* Radio 單選啟用態（重複點擊已選頁不觸發 toggle） */
+.book-radio-p1:checked ~ .book-mobile-nav .book-tab--p1,
+.book-radio-p2:checked ~ .book-mobile-nav .book-tab--p2 {
   background: #8a1c13;
   border-color: #8a1c13;
   color: #fdf9f1;
 }
 
-.book-flip-input:not(:checked) ~ .book-mobile-nav .book-tab--p1 strong,
-.book-flip-input:checked ~ .book-mobile-nav .book-tab--p2 strong {
+.book-radio-p1:checked ~ .book-mobile-nav .book-tab--p1 strong,
+.book-radio-p2:checked ~ .book-mobile-nav .book-tab--p2 strong {
   color: #f6d57a;
 }
 
@@ -892,7 +901,7 @@ a {
   transform-origin: center center;
 }
 
-.book-flip-input:checked ~ .menu-book .book-stage {
+.book-radio-p2:checked ~ .menu-book .book-stage {
   transform: rotateY(-180deg);
 }
 
@@ -933,28 +942,43 @@ a {
   padding: 3px 6px;
 }
 
-.book-turn-btn {
-  margin-top: 18px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-  border: 1px dashed rgba(138, 28, 19, 0.42);
-  background: rgba(138, 28, 19, 0.05);
-  color: #8a1c13;
-  font: 700 0.84rem/1.3 var(--serif);
-  letter-spacing: 0.04em;
-  transition: background-color 0.2s ease;
+/* 三頁／三折精裝書本（平日合菜 7200 / 8500 / 9500） */
+.tri-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.book-turn-btn:hover {
-  background: rgba(138, 28, 19, 0.12);
+.book-mobile-nav--tri {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.book-turn-arrow {
-  font-size: 1.05rem;
+.book-mobile-nav--tri .book-tab {
+  padding: 9px 4px;
+}
+
+#tri-weekday-1:checked ~ .book-mobile-nav--tri label:nth-child(1),
+#tri-weekday-2:checked ~ .book-mobile-nav--tri label:nth-child(2),
+#tri-weekday-3:checked ~ .book-mobile-nav--tri label:nth-child(3) {
+  background: #8a1c13;
+  border-color: #8a1c13;
+  color: #fdf9f1;
+}
+
+#tri-weekday-1:checked ~ .book-mobile-nav--tri label:nth-child(1) strong,
+#tri-weekday-2:checked ~ .book-mobile-nav--tri label:nth-child(2) strong,
+#tri-weekday-3:checked ~ .book-mobile-nav--tri label:nth-child(3) strong {
+  color: #f6d57a;
+}
+
+.book-page--tri {
+  display: none;
+}
+
+#tri-weekday-1:checked ~ .menu-book--tri .book-page--tri:nth-child(1),
+#tri-weekday-2:checked ~ .menu-book--tri .book-page--tri:nth-child(2),
+#tri-weekday-3:checked ~ .menu-book--tri .book-page--tri:nth-child(3) {
+  display: block;
 }
 
 .sheet-col-head {
@@ -1007,7 +1031,9 @@ a {
 }
 
 .sheet-col-sub {
-  font-size: 0.84rem;
+  font-size: clamp(0.64rem, 2.75vw, 0.84rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   color: #6b5044;
 }
 
@@ -1037,7 +1063,9 @@ a {
 
 .sheet-dish-sub {
   display: block;
-  font-size: 0.8rem;
+  font-size: clamp(0.6rem, 2.65vw, 0.8rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   color: #775b4e;
   margin-top: 2px;
 }
@@ -2118,11 +2146,19 @@ h2::after {
     padding: 36px 38px 30px;
   }
 
+  .sheet-title-break {
+    display: inline;
+  }
+
   /* 桌機版：左右攤開的精裝對開菜單書本 */
   .book-mobile-nav,
-  .book-turn-btn,
   .book-spine {
     display: none;
+  }
+
+  .sheet-col-sub,
+  .sheet-dish-sub {
+    letter-spacing: 0;
   }
 
   .menu-book {
@@ -2189,6 +2225,35 @@ h2::after {
   .book-page--front .book-page-num {
     right: auto;
     left: 14px;
+  }
+
+  /* 桌機版平日合菜：三折精裝攤開書本 */
+  .book-stage--tri {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .book-page--tri {
+    display: block !important;
+    border-radius: 0;
+    border-left: 1px solid rgba(138, 28, 19, 0.16);
+    background:
+      linear-gradient(90deg, rgba(84, 44, 24, 0.1) 0%, rgba(253, 249, 241, 0) 9%, rgba(253, 249, 241, 0) 91%, rgba(84, 44, 24, 0.08) 100%),
+      #fdf9f1;
+  }
+
+  .book-page--tri:first-child {
+    border-left: 1px solid rgba(138, 28, 19, 0.24);
+    border-radius: 5px 0 0 5px;
+    box-shadow: -4px 4px 0 #efe5d3, -7px 7px 0 #e4d5bc;
+  }
+
+  .book-page--tri:last-child {
+    border-radius: 0 5px 5px 0;
+    box-shadow: 4px 4px 0 #efe5d3, 7px 7px 0 #e4d5bc;
+  }
+
+  .book-page--tri .book-page-inner {
+    padding: 26px 22px 24px;
   }
 
   .sheet-call {

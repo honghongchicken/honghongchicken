@@ -37,7 +37,13 @@ const menuGroups = categoryOrder
 const title = `${store.name}｜高雄小港大坪頂甕缸雞・2027 跨年桌菜・春節除夕至初四10人圍爐合菜`
 const description = `${store.name}（${fullAddress}，${a.landmark}），${store.slogan}。2027 跨年 10 人桌菜 NT$6,200／NT$7,500、2027 春節除夕至初四團圓年菜 NT$7,800／NT$9,600（另加收一成服務費）現正開放預訂，訂桌專線 ${store.phones[0]!.label}。`
 
+const chinesePageNums = ['壹', '貳', '參'] as const
+
 const faqs = [
+  {
+    q: '平日聚餐或辦桌有哪些合菜方案？價格是多少？',
+    a: `平日合菜提供三款 10 人桌菜方案（皆含招牌甕缸雞與 11 道料理）：每桌 NT$ 7,200、NT$ 8,500（升級烏魚子大拼盤、清蒸石斑、養生藥膳燉鰻）與 NT$ 9,500（升級龍蝦大拼盤、樹子蒸石斑、虎掌燴代子、雞仔豬肚鱉）。訂桌專線 ${store.phones[0]!.label} 或 0918-290492 施小姐。`,
+  },
   {
     q: '2027 跨年桌菜有哪些方案？價格與適合人數是多少？',
     a: `迎接 2027 跨年桌菜提供兩種 10 人合菜方案（6–10 人聚餐皆宜）：每桌 NT$ 6,200（9 道，含招牌甕缸雞、賜喜大拼盤、蟹肉海鮮羹、綜合海鮮米粉湯、白灼大蝦等）與每桌 NT$ 7,500（10 道，升級烏魚子大拼盤、海鮮魚翅羹、德國豬腳、蒜泥蒸大蝦、清蒸鮮時魚等）。訂購專線 ${store.phones[0]!.label}。`,
@@ -152,9 +158,9 @@ const jsonLd = {
               '@type': 'Offer',
               price: plan.price,
               priceCurrency: 'TWD',
-              availability: 'https://schema.org/PreOrder',
-              validFrom: ev.validFrom,
-              validThrough: ev.validThrough,
+              availability: ev.validFrom ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+              ...(ev.validFrom && { validFrom: ev.validFrom }),
+              ...(ev.validThrough && { validThrough: ev.validThrough }),
               url: `${abs()}#festive`,
             },
           })),
@@ -329,7 +335,7 @@ useHead({
       <div class="wrap block">
         <header class="paper-section-head">
           <span class="paper-seal" aria-hidden="true">貳零貳柒</span>
-          <h2 id="festive-heading">2027 跨年・春節圍爐宴席菜譜</h2>
+          <h2 id="festive-heading">跨年・春節・平日合菜宴席菜譜</h2>
           <p>原木柴燒現烤出爐・十人圓桌合菜・大坪頂附設停車場</p>
         </header>
 
@@ -344,7 +350,7 @@ useHead({
             :checked="idx === 0"
           >
 
-          <div class="festive-tab-bar" role="tablist" aria-label="切換 2027 跨年與春節檔期">
+          <div class="festive-tab-bar" role="tablist" aria-label="切換跨年、春節與平日合菜菜單">
             <label
               v-for="ev in festiveEvents"
               :key="`label-${ev.id}`"
@@ -373,28 +379,40 @@ useHead({
                       <span class="sheet-period">{{ ev.period }}</span>
                       <span class="sheet-pax">適合人數：10人</span>
                     </div>
-                    <h3 class="sheet-title">{{ ev.title }}</h3>
+                    <h3 class="sheet-title">
+                      <template v-if="ev.titleMobileLines">
+                        <span>{{ ev.titleMobileLines[0] }}</span>
+                        <span class="sheet-title-break">{{ ev.titleMobileLines[1] }}</span>
+                      </template>
+                      <template v-else>{{ ev.title }}</template>
+                    </h3>
                     <p class="sheet-blessing-title">{{ ev.blessingTitle }}</p>
                     <p class="sheet-blessing-body">{{ ev.blessing }}</p>
                   </header>
 
-                  <!-- 精裝書本式菜單（手機：3D 翻頁單頁書本；桌機：左右對開精裝書本） -->
-                  <div class="menu-book-wrap">
+                  <!-- 精裝書本式菜單：2 方案採 3D 翻頁對開書本；3 方案（平日合菜）採三頁線裝／三折精裝書本 -->
+                  <div v-if="ev.plans.length === 2" class="menu-book-wrap">
                     <input
-                      :id="`flip-${ev.id}`"
-                      type="checkbox"
-                      class="book-flip-input"
+                      :id="`page-${ev.id}-1`"
+                      type="radio"
+                      :name="`page-${ev.id}`"
+                      class="book-flip-input book-radio-p1"
+                      checked
+                    >
+                    <input
+                      :id="`page-${ev.id}-2`"
+                      type="radio"
+                      :name="`page-${ev.id}`"
+                      class="book-flip-input book-radio-p2"
                     >
 
-                    <!-- 手機版書頁快捷切換書籤 -->
+                    <!-- 手機版書頁快捷切換書籤（Radio 單選，重複點擊已選頁不觸發 toggle） -->
                     <div class="book-mobile-nav" aria-label="翻閱桌菜書頁">
-                      <label :for="`flip-${ev.id}`" class="book-tab book-tab--p1">
-                        <span>第壹頁</span>
-                        <strong>{{ ev.plans[0]!.priceDisplay }}</strong>
+                      <label :for="`page-${ev.id}-1`" class="book-tab book-tab--p1">
+                        <strong>{{ ev.plans[0]!.tier }}</strong>
                       </label>
-                      <label :for="`flip-${ev.id}`" class="book-tab book-tab--p2">
-                        <span>第貳頁</span>
-                        <strong>{{ ev.plans[1]!.priceDisplay }}</strong>
+                      <label :for="`page-${ev.id}-2`" class="book-tab book-tab--p2">
+                        <strong>{{ ev.plans[1]!.tier }}</strong>
                       </label>
                     </div>
 
@@ -416,10 +434,7 @@ useHead({
                                 <strong>{{ ev.plans[0]!.price.toLocaleString('zh-TW') }}</strong>
                                 <span class="sheet-currency">元</span>
                               </div>
-                              <p class="sheet-col-sub">
-                                適合人數：10人・{{ ev.plans[0]!.dishCount }}
-                                <template v-if="ev.plans[0]!.serviceChargeNote">・{{ ev.plans[0]!.serviceChargeNote }}</template>
-                              </p>
+                              <p class="sheet-col-sub">{{ ev.plans[0]!.dishCount }}</p>
                             </div>
 
                             <ul class="sheet-dish-list">
@@ -428,11 +443,6 @@ useHead({
                                 <span v-if="splitDish(dish).sub" class="sheet-dish-sub">（{{ splitDish(dish).sub }}）</span>
                               </li>
                             </ul>
-
-                            <label :for="`flip-${ev.id}`" class="book-turn-btn book-turn-btn--next">
-                              <span>翻閱下一頁：{{ ev.plans[1]!.tier }}（{{ ev.plans[1]!.priceDisplay }}）</span>
-                              <span class="book-turn-arrow" aria-hidden="true">↻</span>
-                            </label>
                           </div>
                         </div>
 
@@ -450,10 +460,7 @@ useHead({
                                 <strong>{{ ev.plans[1]!.price.toLocaleString('zh-TW') }}</strong>
                                 <span class="sheet-currency">元</span>
                               </div>
-                              <p class="sheet-col-sub">
-                                適合人數：10人・{{ ev.plans[1]!.dishCount }}
-                                <template v-if="ev.plans[1]!.serviceChargeNote">・{{ ev.plans[1]!.serviceChargeNote }}</template>
-                              </p>
+                              <p class="sheet-col-sub">{{ ev.plans[1]!.dishCount }}</p>
                             </div>
 
                             <ul class="sheet-dish-list">
@@ -462,11 +469,63 @@ useHead({
                                 <span v-if="splitDish(dish).sub" class="sheet-dish-sub">（{{ splitDish(dish).sub }}）</span>
                               </li>
                             </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-                            <label :for="`flip-${ev.id}`" class="book-turn-btn book-turn-btn--prev">
-                              <span class="book-turn-arrow" aria-hidden="true">↺</span>
-                              <span>翻回上一頁：{{ ev.plans[0]!.tier }}（{{ ev.plans[0]!.priceDisplay }}）</span>
-                            </label>
+                  <!-- 三方案精裝三折／三頁書本（平日合菜 7200 / 8500 / 9500） -->
+                  <div v-else class="menu-book-wrap menu-book-wrap--tri">
+                    <input
+                      v-for="(plan, pIdx) in ev.plans"
+                      :id="`tri-${ev.id}-${pIdx + 1}`"
+                      :key="`tri-radio-${plan.id}`"
+                      type="radio"
+                      :name="`tri-${ev.id}`"
+                      class="tri-radio"
+                      :checked="pIdx === 0"
+                    >
+
+                    <div class="book-mobile-nav book-mobile-nav--tri" aria-label="翻閱平日合菜書頁">
+                      <label
+                        v-for="(plan, pIdx) in ev.plans"
+                        :key="`tri-tab-${plan.id}`"
+                        :for="`tri-${ev.id}-${pIdx + 1}`"
+                        class="book-tab"
+                      >
+                        <strong>{{ plan.tier }}</strong>
+                      </label>
+                    </div>
+
+                    <div class="menu-book menu-book--tri">
+                      <div class="book-spine" aria-hidden="true" />
+                      <div class="book-stage book-stage--tri">
+                        <div
+                          v-for="(plan, pIdx) in ev.plans"
+                          :key="`tri-page-${plan.id}`"
+                          class="book-page book-page--tri"
+                        >
+                          <div class="book-page-inner">
+                            <span class="book-page-num" aria-hidden="true">{{ chinesePageNums[pIdx] }}</span>
+                            <div class="sheet-col-head">
+                              <div v-if="plan.badge" class="sheet-col-name">
+                                <span class="sheet-stamp">{{ plan.badge }}</span>
+                              </div>
+                              <div class="sheet-col-price">
+                                <span class="sheet-unit">每桌</span>
+                                <strong>{{ plan.price.toLocaleString('zh-TW') }}</strong>
+                                <span class="sheet-currency">元</span>
+                              </div>
+                              <p class="sheet-col-sub">{{ plan.dishCount }}</p>
+                            </div>
+
+                            <ul class="sheet-dish-list">
+                              <li v-for="dish in plan.dishes" :key="`p-${plan.id}-${dish}`">
+                                <span class="sheet-dish-main">{{ splitDish(dish).main }}</span>
+                                <span v-if="splitDish(dish).sub" class="sheet-dish-sub">（{{ splitDish(dish).sub }}）</span>
+                              </li>
+                            </ul>
                           </div>
                         </div>
                       </div>
