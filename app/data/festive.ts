@@ -13,17 +13,19 @@ export interface FestivePlan {
 }
 
 export interface FestiveEvent {
-  id: 'ny2027' | 'cny2027'
+  id: 'ny2027' | 'cny2027' | 'weekday'
   tabLabel: string
   tabSub: string
   kicker: string
   title: string
+  titleMobileLines?: [string, string]
   period: string
   blessingTitle: string
   blessing: string
   notice: string
-  validFrom: string
-  validThrough: string
+  contactNote?: string
+  validFrom?: string
+  validThrough?: string
   plans: FestivePlan[]
 }
 
@@ -35,14 +37,14 @@ export const festiveEvents: FestiveEvent[] = [
   {
     id: 'ny2027',
     tabLabel: '2027 跨年桌菜',
-    tabSub: 'NT$ 6,200 ／ NT$ 7,500',
+    tabSub: '跨年限定',
     kicker: 'NEW YEAR 2027 BANQUET',
     title: '迎接 2027 跨年團聚桌菜',
     period: '2027 跨年檔期限定',
     blessingTitle: '辭舊迎新 2027・鴻運當頭好彩頭',
     blessing:
       '告別 2026、歡喜迎接 2027！在大坪頂璀璨夜色與原木柴火香氣中與摯愛親友圍桌舉杯，祝您新的一年鴻運當頭、闔家平安、歲歲年年好食光！',
-    notice: '適合人數：10人（6–10人聚餐皆宜）｜跨年席次搶手，請提前來電預約訂桌。',
+    notice: '6–10 人聚餐皆宜，跨年席次有限，歡迎提前來電預訂。',
     validFrom: '2026-12-31',
     validThrough: '2027-01-03',
     plans: [
@@ -95,14 +97,15 @@ export const festiveEvents: FestiveEvent[] = [
   {
     id: 'cny2027',
     tabLabel: '2027 春節團圓席',
-    tabSub: '除夕–初四｜NT$ 7,800 起',
+    tabSub: '除夕–初四',
     kicker: 'LUNAR NEW YEAR 2027',
     title: '2027 春節期間（除夕–初四）團圓年菜',
+    titleMobileLines: ['2027 春節期間', '（除夕–初四）團圓年菜'],
     period: '2027 春節除夕至初四限定',
     blessingTitle: '金羊獻瑞迎新春・2027 三陽開泰、洋洋得意',
     blessing:
-      '歡慶 2027 丁未金羊年！除夕圍爐守歲、初一至初四走春團圓，免去備料辛勞，來大坪頂共享熱騰騰古法甕缸雞與御膳年菜，祝您闔家吉慶滿堂、年年有餘、福氣滿滿！',
-    notice: '適合人數：10人｜春節期間（除夕–初四）另加收一成服務費，席次有限請儘早來電預訂。',
+      '歡慶 2027 丁未金羊年！除夕圍爐至初四走春，免去備料辛勞，來大坪頂共享古法甕缸雞與澎湃年菜，祝您闔家吉慶滿堂、年年有餘！',
+    notice: '春節期間（除夕–初四）另加收一成服務費，席次有限請儘早預訂。',
     validFrom: '2027-02-05',
     validThrough: '2027-02-09',
     plans: [
@@ -155,6 +158,90 @@ export const festiveEvents: FestiveEvent[] = [
           '金絲干貝燴白津',
           '水果',
           '甜點',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'weekday',
+    tabLabel: '平日合菜桌菜',
+    tabSub: '常態供應',
+    kicker: 'WEEKDAY BANQUET MENU',
+    title: '平日聚餐・辦桌合菜菜單',
+    period: '常態供應・歡迎提前預約',
+    blessingTitle: '原木柴燒宴佳賓・闔家公司聚餐首選',
+    blessing:
+      '無論是家族慶生、親友敘舊或公司尾牙春酒辦桌，三款經典十人合菜從海陸鮮味到招牌甕缸雞一次備齊，讓每一場聚會賓主盡歡。',
+    notice: '歡迎提前預約合菜，亦可電洽 0918-290492 施小姐。',
+    contactNote: '0918-290492 施小姐',
+    plans: [
+      {
+        id: 'wd-7200',
+        tier: '經典聚餐席',
+        price: 7200,
+        priceDisplay: 'NT$ 7,200',
+        servings: '適合人數：10人',
+        dishCount: '精選 11 道佳餚',
+        highlight: '招牌甕缸雞搭配家聚五福大拼盤、蟹肉海鮮羹、清蒸鮮時魚與養生百菇雞湯。',
+        dishes: [
+          '家聚五福大拼盤',
+          '蟹肉海鮮羹',
+          '招牌甕缸雞',
+          '清蒸鮮時魚',
+          '糖醋蜜排骨',
+          '巧手鮮魷',
+          '櫻花蝦蛋黃米糕',
+          '季節時蔬',
+          '養生百菇雞湯',
+          '甜點',
+          '水果',
+        ],
+      },
+      {
+        id: 'wd-8500',
+        tier: '海陸豐盛席',
+        badge: '人氣推薦',
+        featured: true,
+        price: 8500,
+        priceDisplay: 'NT$ 8,500',
+        servings: '適合人數：10人',
+        dishCount: '澎湃 11 道饗宴',
+        highlight: '升級烏魚子大拼盤、海鮮魚刺羹、清蒸石斑、碳烤豬肋排、蒜蓉蒸大蝦與養生藥膳燉鰻。',
+        dishes: [
+          '烏魚子大拼盤',
+          '海鮮魚刺羹',
+          '招牌甕缸雞',
+          '清蒸石斑',
+          '碳烤豬肋排',
+          '蒜蓉蒸大蝦',
+          '櫻花蝦蛋黃米糕',
+          '季節時蔬',
+          '養生藥膳燉鰻',
+          '甜點',
+          '水果',
+        ],
+      },
+      {
+        id: 'wd-9500',
+        tier: '頂級尊榮席',
+        badge: '尊榮御宴',
+        price: 9500,
+        priceDisplay: 'NT$ 9,500',
+        servings: '適合人數：10人',
+        dishCount: '頂級 11 道御宴',
+        highlight: '端出龍蝦大拼盤、樹子蒸石斑、虎掌燴代子與功夫湯品雞仔豬肚鱉，體面宴客首選。',
+        dishes: [
+          '龍蝦大拼盤',
+          '海鮮魚刺羹',
+          '招牌甕缸雞',
+          '樹子蒸石斑',
+          '碳烤豬肋排',
+          '虎掌燴代子',
+          '櫻花蝦蛋黃米糕',
+          '季節時蔬',
+          '雞仔豬肚鱉',
+          '甜點',
+          '水果',
         ],
       },
     ],
