@@ -2,6 +2,8 @@
 import { store } from '~/data/store'
 import { media } from '~/data/media'
 import { menu, type DishCategory } from '~/data/menu'
+import { envSlides, banquetDishes } from '~/data/gallery'
+import { festiveEvents } from '~/data/festive'
 
 const site = useSiteConfig()
 const base = useRuntimeConfig().app.baseURL
@@ -14,7 +16,17 @@ const mapUrl =
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${store.name} ${fullAddress}`)}`
 
 const featuredDishes = menu.filter(d => d.featured)
-const categoryOrder: DishCategory[] = ['古早味主食', '人氣熱炒', '時蔬與湯品']
+
+/** 將菜名與括號配料分開，讓紙本菜單版能以主標＋細註方式精緻排版 */
+const splitDish = (text: string) => {
+  const m = text.match(/^([^（(]+)[（(]([^）)]+)[）)]$/)
+  return m ? { main: m[1]!, sub: m[2]! } : { main: text, sub: '' }
+}
+const categoryOrder: DishCategory[] = [
+  '甕缸烤物與經典熱炒',
+  '酥炸下酒與海鮮佳餚',
+  '沙拉時蔬與古早味主食',
+]
 const menuGroups = categoryOrder
   .map(category => ({
     category,
@@ -22,10 +34,18 @@ const menuGroups = categoryOrder
   }))
   .filter(group => group.items.length > 0)
 
-const title = `${store.name}｜高雄小港大坪頂甕缸雞・台式熱炒・景觀聚餐`
-const description = `${store.name}，${store.slogan}。位於${fullAddress}（${a.landmark}）。原木柴燒甕缸雞、各式台式熱炒、家庭聚餐與公司辦桌，訂位專線 ${store.phones[0]!.label}，${store.closedNote}。`
+const title = `${store.name}｜高雄小港大坪頂甕缸雞・2027 跨年桌菜・春節除夕至初四10人圍爐合菜`
+const description = `${store.name}（${fullAddress}，${a.landmark}），${store.slogan}。2027 跨年 10 人桌菜 NT$6,200／NT$7,500、2027 春節除夕至初四團圓年菜 NT$7,800／NT$9,600（另加收一成服務費）現正開放預訂，訂桌專線 ${store.phones[0]!.label}。`
 
 const faqs = [
+  {
+    q: '2027 跨年桌菜有哪些方案？價格與適合人數是多少？',
+    a: `迎接 2027 跨年桌菜提供兩種 10 人合菜方案（6–10 人聚餐皆宜）：每桌 NT$ 6,200（9 道，含招牌甕缸雞、賜喜大拼盤、蟹肉海鮮羹、綜合海鮮米粉湯、白灼大蝦等）與每桌 NT$ 7,500（10 道，升級烏魚子大拼盤、海鮮魚翅羹、德國豬腳、蒜泥蒸大蝦、清蒸鮮時魚等）。訂購專線 ${store.phones[0]!.label}。`,
+  },
+  {
+    q: '2027 春節期間（除夕到初四）有營業嗎？圍爐年菜價格是多少？',
+    a: `有營業！2027 春節期間（除夕–初四）提供兩款 10 人團圓年菜：每桌 NT$ 7,800（12 道，含招牌甕缸雞、家聚五福大拼盤、櫻花蝦蛋黃米糕、炭烤豬肋排、清蒸海鱸魚、一品養生雞湯等）與頂級每桌 NT$ 9,600（12 道，升級龍蝦大拼盤、魚翅海鮮羹、清蒸海石斑、哄哄香五味鮑魚、雞仔豬肚鱉等），春節期間另加收一成服務費。席次有限，請提前撥打 ${store.phones[0]!.label} 訂桌。`,
+  },
   {
     q: '星期幾公休？國定假日有營業嗎？',
     a: `${store.closedNote}，${store.holidayNote}。若遇特殊節慶或天候因素調整營業時間，建議出發前先致電確認。`,
@@ -36,21 +56,19 @@ const faqs = [
   },
   {
     q: '怎麼訂位？招牌甕缸雞需要提前預訂嗎？',
-    a: `歡迎直接撥打訂位專線 ${store.phones.map(p => p.label).join(' 或 ')}。因甕缸雞採原木慢火現烤出爐，週末與尖峰時段建議提前致電預約座位與烤雞數量。`,
+    a: `歡迎直接撥打訂位專線 ${store.phones.map(p => p.label).join(' 或 ')}。因甕缸雞採原木慢火現烤出爐，週末、跨年與春節期間建議提前致電預約座位與桌菜。`,
   },
   {
-    q: '開車前往方便停車嗎？',
-    a: `餐廳位於${fullAddress}（${a.landmark}），備有專屬停車場，無論家庭聚餐或團體出遊開車前來都相當便利。`,
-  },
-  {
-    q: '適合家庭聚餐、公司聚會或辦桌嗎？',
-    a: '非常適合！店內設有室內與半戶外大圓桌座位，傍晚可欣賞大坪頂夕陽與高雄夜景，歡迎家庭聚餐、慶生與公司辦桌，請來電洽詢合菜安排。',
+    q: '開車前往方便停車嗎？適合家庭聚餐或公司辦桌嗎？',
+    a: `餐廳位於${fullAddress}（${a.landmark}），備有寬敞專屬停車場與室內、半戶外大圓桌座位，傍晚可賞夕陽與高雄夜景，非常適合家庭圍爐、跨年聚餐與公司辦桌。`,
   },
 ]
 
 useSeoMeta({
   title,
   description,
+  keywords:
+    '哄哄香甕缸雞,高雄小港甕缸雞,大坪頂景觀餐廳,2027跨年桌菜,高雄2027跨年餐廳,2027春節年菜,高雄除夕圍爐,小港初一初二初三初四合菜,10人合菜辦桌,高雄大坪頂土雞城',
   ogTitle: title,
   ogDescription: description,
   ogType: 'website',
@@ -68,13 +86,30 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Restaurant',
+      '@id': `${abs()}#restaurant`,
       name: store.name,
-      alternateName: store.nameEn,
+      alternateName: [store.nameEn, '哄哄香甕窯雞', '大坪頂哄哄香甕缸雞'],
       description,
       url: abs(),
-      image: [abs(media.storefront.src), abs(media.urns.src)],
+      image: [abs('/images/env/night-01.jpg'), abs('/images/dishes/dish-01.jpg'), abs(media.storefront.src)],
       telephone: store.phones[0]!.tel,
-      servesCuisine: ['甕缸雞', '台式熱炒', '台菜', '土雞料理'],
+      priceRange: '$$',
+      acceptsReservations: true,
+      servesCuisine: ['甕缸雞', '台式熱炒', '台菜合菜', '辦桌年菜', '土雞料理'],
+      areaServed: [
+        { '@type': 'City', name: '高雄市' },
+        { '@type': 'AdministrativeArea', name: '高雄市小港區' },
+        { '@type': 'AdministrativeArea', name: '大坪頂' },
+        { '@type': 'AdministrativeArea', name: '高雄市大寮區' },
+        { '@type': 'AdministrativeArea', name: '高雄市前鎮區' },
+      ],
+      knowsAbout: [
+        '古法原木柴燒甕缸雞',
+        '2027 跨年 10 人桌菜',
+        '2027 春節除夕至初四團圓圍爐年菜',
+        '高雄大坪頂夜景聚餐',
+        '家庭聚餐與公司辦桌合菜',
+      ],
       hasMap: mapUrl,
       geo: {
         '@type': 'GeoCoordinates',
@@ -82,8 +117,9 @@ const jsonLd = {
         longitude: store.geo.lng,
       },
       amenityFeature: [
-        { '@type': 'LocationFeatureSpecification', name: '附設停車場', value: true },
-        { '@type': 'LocationFeatureSpecification', name: '大坪頂景觀座位', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '附設寬敞專屬停車場', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '大坪頂夕陽與夜景景觀座位', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '10人圓桌合菜與團體辦桌', value: true },
       ],
       ...(fullAddress && {
         address: {
@@ -101,6 +137,29 @@ const jsonLd = {
         opens: h.opens,
         closes: h.closes,
       })),
+      hasMenu: {
+        '@type': 'Menu',
+        name: '哄哄香甕缸雞 2027 跨年桌菜、春節團圓年菜與單點菜單',
+        hasMenuSection: festiveEvents.map(ev => ({
+          '@type': 'MenuSection',
+          name: ev.title,
+          description: `${ev.blessing} ${ev.notice}`,
+          hasMenuItem: ev.plans.map(plan => ({
+            '@type': 'MenuItem',
+            name: `${ev.tabLabel}｜${plan.tier}（${plan.servings}）`,
+            description: `${plan.dishCount}：${plan.dishes.join('、')}。${plan.serviceChargeNote ? `${plan.serviceChargeNote}。` : ''}`,
+            offers: {
+              '@type': 'Offer',
+              price: plan.price,
+              priceCurrency: 'TWD',
+              availability: 'https://schema.org/PreOrder',
+              validFrom: ev.validFrom,
+              validThrough: ev.validThrough,
+              url: `${abs()}#festive`,
+            },
+          })),
+        })),
+      },
       ...(store.facebook && { sameAs: [store.facebook] }),
     },
     {
@@ -145,7 +204,8 @@ useHead({
       </a>
 
       <nav class="nav-links" aria-label="主選單">
-        <a href="#story">柴燒特色</a>
+        <a href="#festive" class="nav-link--festive">2027 跨年・春節</a>
+        <a href="#story">環境實景</a>
         <a href="#menu">精選菜單</a>
         <a href="#info">營業與交通</a>
         <a href="#faq">常見問答</a>
@@ -185,10 +245,16 @@ useHead({
 
           <div class="hero-cta">
             <PhoneButtons tone="dark" />
-            <a class="btn-text-link" href="#menu">
-              瀏覽人氣菜色
-              <span aria-hidden="true">→</span>
-            </a>
+            <div class="hero-sub-links">
+              <a class="hero-festive-pill" href="#festive">
+                <span>2027 跨年桌菜・春節圍爐開放預訂</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn-text-link" href="#menu">
+                瀏覽菜色與菜單
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -258,48 +324,287 @@ useHead({
       </div>
     </section>
 
-    <!-- 柴燒工藝與用餐氛圍 -->
+    <!-- 2027 跨年桌菜與春節團圓年菜行銷專區（版本 A：保留原設計供對比） -->
+    <section id="festive" class="festive-section" aria-labelledby="festive-heading">
+      <div class="wrap block">
+        <p class="preview-version-tag preview-version-tag--dark">版本 A｜現代深色卡片切換版（現有保留）</p>
+        <div class="section-head festive-head">
+          <span class="festive-kicker">2027 LIMITED BANQUET・熱烈預訂中</span>
+          <h2 id="festive-heading">2027 跨年桌菜・春節圍爐團圓席</h2>
+          <p class="lead">
+            歲末迎新與農曆金羊年團圓首選！原木柴燒招牌甕缸雞領銜澎湃海陸辦桌，十人圍桌輕鬆開席，席次有限敬請提前來電訂桌。
+          </p>
+        </div>
+
+        <div class="festive-tabs">
+          <input
+            v-for="(ev, idx) in festiveEvents"
+            :id="`tab-${ev.id}`"
+            :key="`radio-${ev.id}`"
+            type="radio"
+            name="festive-tab"
+            class="festive-radio"
+            :checked="idx === 0"
+          >
+
+          <div class="festive-tab-bar" role="tablist" aria-label="切換 2027 跨年與春節檔期">
+            <label
+              v-for="ev in festiveEvents"
+              :key="`label-${ev.id}`"
+              :for="`tab-${ev.id}`"
+              class="festive-tab-btn"
+            >
+              <strong>{{ ev.tabLabel }}</strong>
+              <span>{{ ev.tabSub }}</span>
+            </label>
+          </div>
+
+          <div class="festive-panels">
+            <div
+              v-for="ev in festiveEvents"
+              :key="ev.id"
+              class="festive-panel"
+            >
+              <!-- 2027 專屬吉祥話橫幅 -->
+              <div class="blessing-banner">
+                <span class="blessing-tag">{{ ev.period }}</span>
+                <h3>{{ ev.blessingTitle }}</h3>
+                <p>{{ ev.blessing }}</p>
+              </div>
+
+              <!-- 雙方案對比價目卡 -->
+              <div class="festive-grid">
+                <article
+                  v-for="plan in ev.plans"
+                  :key="plan.id"
+                  class="festive-card"
+                  :class="{ 'festive-card--featured': plan.featured }"
+                >
+                  <div class="festive-card-top">
+                    <div class="festive-card-badges">
+                      <span v-if="plan.badge" class="festive-badge">{{ plan.badge }}</span>
+                      <span class="festive-servings">{{ plan.servings }}</span>
+                    </div>
+                    <h4>{{ plan.tier }}</h4>
+                    <p class="festive-highlight">{{ plan.highlight }}</p>
+                  </div>
+
+                  <div class="festive-price-box">
+                    <div class="festive-price-row">
+                      <span class="festive-price-label">每桌</span>
+                      <strong class="festive-price">{{ plan.priceDisplay }}</strong>
+                      <span class="festive-dish-count">{{ plan.dishCount }}</span>
+                    </div>
+                    <p v-if="plan.serviceChargeNote" class="festive-service-note">
+                      ※ {{ plan.serviceChargeNote }}
+                    </p>
+                  </div>
+
+                  <ol class="festive-dish-list">
+                    <li v-for="(dish, dIdx) in plan.dishes" :key="dish">
+                      <span class="festive-dish-num">{{ String(dIdx + 1).padStart(2, '0') }}</span>
+                      <span>{{ dish }}</span>
+                    </li>
+                  </ol>
+
+                  <div class="festive-card-cta">
+                    <a
+                      class="btn"
+                      :class="plan.featured ? 'btn--primary' : 'btn--ghost-dark'"
+                      :href="`tel:${store.phones[0]!.tel}`"
+                    >
+                      立即預訂 {{ plan.priceDisplay }} 桌菜（{{ store.phones[0]!.label }}）
+                    </a>
+                  </div>
+                </article>
+              </div>
+
+              <p class="festive-notice">
+                {{ ev.notice }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2027 跨年桌菜與春節團圓席（版本 B：台式宴席紅帖・紙本菜譜風，零 AI 模板感） -->
+    <section id="festive-v2" class="banquet-paper-section" aria-labelledby="festive-v2-heading">
+      <div class="wrap block">
+        <p class="preview-version-tag preview-version-tag--light">版本 B｜台式宴席紅帖・紙本菜譜版（新設計）</p>
+
+        <header class="paper-section-head">
+          <span class="paper-seal" aria-hidden="true">貳零貳柒</span>
+          <h2 id="festive-v2-heading">2027 跨年・春節圍爐宴席菜譜</h2>
+          <p>原木柴燒現烤出爐・十人圓桌合菜・大坪頂附設停車場</p>
+        </header>
+
+        <div class="paper-sheets">
+          <article
+            v-for="ev in festiveEvents"
+            :key="`paper-${ev.id}`"
+            class="menu-sheet"
+            :class="{ 'menu-sheet--cny': ev.id === 'cny2027' }"
+          >
+            <div class="menu-sheet-inner">
+              <!-- 帖頭 -->
+              <header class="sheet-header">
+                <div class="sheet-meta-row">
+                  <span class="sheet-period">{{ ev.period }}</span>
+                  <span class="sheet-pax">適合人數：10人</span>
+                </div>
+                <h3 class="sheet-title">{{ ev.title }}</h3>
+                <p class="sheet-blessing-title">{{ ev.blessingTitle }}</p>
+                <p class="sheet-blessing-body">{{ ev.blessing }}</p>
+              </header>
+
+              <!-- 雙席左右對照菜譜（仿真實台菜宴席紅帖） -->
+              <div class="sheet-columns">
+                <div
+                  v-for="plan in ev.plans"
+                  :key="`paper-${plan.id}`"
+                  class="sheet-col"
+                  :class="{ 'sheet-col--highlight': plan.featured }"
+                >
+                  <div class="sheet-col-head">
+                    <div class="sheet-col-name">
+                      <h4>{{ plan.tier }}</h4>
+                      <span v-if="plan.featured" class="sheet-stamp">主廚推薦</span>
+                    </div>
+                    <div class="sheet-col-price">
+                      <span class="sheet-unit">每桌</span>
+                      <strong>{{ plan.price.toLocaleString('zh-TW') }}</strong>
+                      <span class="sheet-currency">元</span>
+                    </div>
+                    <p class="sheet-col-sub">
+                      適合人數：10人・{{ plan.dishCount }}
+                      <template v-if="plan.serviceChargeNote">・{{ plan.serviceChargeNote }}</template>
+                    </p>
+                  </div>
+
+                  <ul class="sheet-dish-list">
+                    <li v-for="dish in plan.dishes" :key="`p-${plan.id}-${dish}`">
+                      <span class="sheet-dish-main">{{ splitDish(dish).main }}</span>
+                      <span v-if="splitDish(dish).sub" class="sheet-dish-sub">（{{ splitDish(dish).sub }}）</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 帖尾訂桌條 -->
+              <footer class="sheet-footer">
+                <p class="sheet-footnote">{{ ev.notice }}</p>
+                <a class="sheet-call" :href="`tel:${store.phones[0]!.tel}`">
+                  訂桌專線 {{ store.phones[0]!.label }}
+                </a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 柴燒工藝與用餐氛圍（黃昏・夜間實景輪播） -->
     <section id="story" class="wrap block">
       <div class="section-head">
         <span class="section-kicker">CRAFT &amp; AMBIENCE</span>
-        <h2>柴燒古法，大坪頂夜色佐餐</h2>
+        <h2>柴燒古法，黃昏到夜色佐餐</h2>
         <p class="lead">
-          從店外一字排開的古法大甕與原木柴堆，到傍晚點亮紅燈籠的半戶外景觀座位，讓每一場聚餐都多一份人情溫度與山風悠閒。
+          從店外熊熊燃燒的原木大甕，到傍晚暮色與入夜紅燈籠點亮的半戶外庭園，帶您實景走覽大坪頂聚餐氛圍。
         </p>
       </div>
 
-      <div class="gallery-grid">
-        <figure class="photo-frame">
-          <div class="photo-media">
-            <NuxtImg
-              v-bind="media.urns"
-              format="webp"
-              sizes="92vw md:520px"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>
-            <span class="photo-tag">古法柴燒</span>
-            <strong>大甕與原木柴火慢烤</strong>
-            <p>高溫鎖汁、表皮金黃酥脆，開甕瞬間柴香四溢。</p>
-          </figcaption>
-        </figure>
+      <!-- 純 CSS 零 JS 環境實景輪播圖 -->
+      <div class="env-carousel" role="region" aria-label="黃昏與夜間用餐環境照片輪播">
+        <input
+          v-for="(slide, idx) in envSlides"
+          :id="slide.id"
+          :key="`radio-${slide.id}`"
+          type="radio"
+          name="env-slide"
+          class="env-radio"
+          :checked="idx === 0"
+        >
 
-        <figure class="photo-frame">
-          <div class="photo-media">
+        <div class="env-stage">
+          <figure
+            v-for="(slide, idx) in envSlides"
+            :key="slide.id"
+            class="env-slide"
+            :class="{ 'env-slide--portrait': slide.portrait }"
+          >
             <NuxtImg
-              v-bind="media.storefront"
+              v-if="slide.portrait"
+              :src="slide.src"
+              :width="slide.width"
+              :height="slide.height"
+              alt=""
+              aria-hidden="true"
+              class="env-slide-backdrop"
               format="webp"
-              sizes="92vw md:520px"
+              sizes="400px"
               loading="lazy"
             />
-          </div>
-          <figcaption>
-            <span class="photo-tag">景觀氛圍</span>
-            <strong>半戶外紅燈籠用餐區</strong>
-            <p>鄰近大坪頂高坪公園，傍晚賞夕陽、入夜眺望港都燈火。</p>
-          </figcaption>
-        </figure>
+            <NuxtImg
+              :src="slide.src"
+              :width="slide.width"
+              :height="slide.height"
+              :alt="slide.alt"
+              class="env-slide-img"
+              :style="{ objectPosition: slide.position || '50% 50%' }"
+              format="webp"
+              sizes="95vw md:1040px"
+              loading="lazy"
+            />
+            <div class="env-slide-overlay" aria-hidden="true" />
+            <span class="env-badge" :class="slide.period === '夜間氛圍' ? 'env-badge--night' : 'env-badge--dusk'">
+              {{ slide.period }}
+            </span>
+            <span class="env-counter" aria-hidden="true">
+              {{ String(idx + 1).padStart(2, '0') }} / {{ String(envSlides.length).padStart(2, '0') }}
+            </span>
+            <figcaption class="env-caption">
+              <strong>{{ slide.title }}</strong>
+              <p>{{ slide.caption }}</p>
+            </figcaption>
+
+            <label
+              class="env-arrow env-arrow--prev"
+              :for="envSlides[(idx - 1 + envSlides.length) % envSlides.length]!.id"
+              aria-label="上一張環境照片"
+            >
+              ‹
+            </label>
+            <label
+              class="env-arrow env-arrow--next"
+              :for="envSlides[(idx + 1) % envSlides.length]!.id"
+              aria-label="下一張環境照片"
+            >
+              ›
+            </label>
+          </figure>
+        </div>
+
+        <div class="env-thumbs" aria-label="選擇環境照片">
+          <label
+            v-for="(slide, idx) in envSlides"
+            :key="`thumb-${slide.id}`"
+            :for="slide.id"
+            class="env-thumb"
+            :title="`${slide.period}：${slide.title}`"
+          >
+            <NuxtImg
+              :src="slide.src"
+              :width="slide.width"
+              :height="slide.height"
+              :alt="`縮圖 ${idx + 1}：${slide.title}`"
+              format="webp"
+              sizes="120px"
+              loading="lazy"
+            />
+            <span class="env-thumb-tag">{{ slide.period === '夜間氛圍' ? '夜' : '暮' }}</span>
+          </label>
+        </div>
       </div>
 
       <ul class="service-grid">
@@ -341,6 +646,34 @@ useHead({
             </div>
           </article>
 
+          <!-- 辦桌合菜・圓形輪廓菜色樣式介紹 -->
+          <div class="dish-showcase">
+            <div class="dish-showcase-head">
+              <span class="dish-showcase-kicker">BANQUET DISHES</span>
+              <h3>合菜菜色樣式一覽</h3>
+              <p>實拍呈現十道豐盛聚餐與辦桌經典料理，歡迎依人數與預算來電客製合菜。</p>
+            </div>
+            <ul class="dish-circle-grid">
+              <li v-for="dish in banquetDishes" :key="dish.name" class="dish-circle-card">
+                <div class="dish-circle-frame">
+                  <NuxtImg
+                    :src="dish.src"
+                    :width="dish.width"
+                    :height="dish.height"
+                    :alt="dish.name"
+                    class="dish-circle-img"
+                    :style="{ objectPosition: dish.position }"
+                    format="webp"
+                    sizes="44vw md:240px"
+                    loading="lazy"
+                  />
+                </div>
+                <h4>{{ dish.name }}</h4>
+                <p>{{ dish.desc }}</p>
+              </li>
+            </ul>
+          </div>
+
           <!-- 分類菜單 -->
           <div class="menu-groups">
             <div v-for="group in menuGroups" :key="group.category" class="menu-group">
@@ -348,10 +681,8 @@ useHead({
               <ul class="menu-list">
                 <li v-for="d in group.items" :key="d.name" class="menu-item">
                   <div class="menu-item-head">
+                    <span class="menu-bullet" aria-hidden="true" />
                     <strong>{{ d.name }}</strong>
-                    <span class="menu-dots" aria-hidden="true" />
-                    <span v-if="d.price" class="menu-price">NT$ {{ d.price }}</span>
-                    <span v-else class="menu-tag">現場供應</span>
                   </div>
                   <p v-if="d.note" class="menu-item-note">{{ d.note }}</p>
                 </li>
