@@ -20,18 +20,18 @@ export interface BanquetDish {
   position: string
 }
 
-/** 黃昏與夜間實拍用餐環境輪播資料（來源：referanceAssets 實拍照片） */
+/** 黃昏與夜間實拍用餐環境輪播資料（依黃昏至夜間順序排列，來源：referanceAssets 實拍照片） */
 export const envSlides: EnvSlide[] = [
   {
     id: 'env-1',
-    src: '/images/env/night-01.jpg',
+    src: '/images/env/dusk-03.jpg',
     width: 1477,
     height: 1108,
-    period: '夜間氛圍',
-    title: '夜色紅燈籠與庭園燈串',
-    caption: '入夜後暖黃燈串與紅燈籠點亮庭園，大坪頂微風徐徐，最適合與親友舉杯暢談。',
-    alt: '哄哄香甕缸雞夜間點亮燈串與紅燈籠的半戶外餐廳全景',
-    position: '50% 55%',
+    period: '黃昏景致',
+    title: '傍晚點燈的半戶外用餐區',
+    caption: '夕陽西下時分亮起暖黃燈火，露天木桌與室內圓桌自由選擇，氣氛悠閒自在。',
+    alt: '黃昏時分亮起燈串的哄哄香半戶外餐廳外觀',
+    position: '50% 60%',
   },
   {
     id: 'env-2',
@@ -58,29 +58,6 @@ export const envSlides: EnvSlide[] = [
   },
   {
     id: 'env-4',
-    src: '/images/env/dusk-03.jpg',
-    width: 1477,
-    height: 1108,
-    period: '黃昏景致',
-    title: '傍晚點燈的半戶外用餐區',
-    caption: '夕陽西下時分亮起暖黃燈火，露天木桌與室內圓桌自由選擇，氣氛悠閒自在。',
-    alt: '黃昏時分亮起燈串的哄哄香半戶外餐廳外觀',
-    position: '50% 60%',
-  },
-  {
-    id: 'env-5',
-    src: '/images/env/night-02.jpg',
-    width: 1108,
-    height: 1477,
-    period: '夜間氛圍',
-    title: '微風徐徐的夜間半戶外木桌',
-    caption: '晚風吹拂、燈火通明的半戶外座位，三五好友點一隻烤雞配熱炒最對味。',
-    alt: '夜間燈光明亮的半戶外木桌座位區',
-    position: '50% 50%',
-    portrait: true,
-  },
-  {
-    id: 'env-6',
     src: '/images/env/dusk-04.jpg',
     width: 1477,
     height: 1108,
@@ -91,7 +68,7 @@ export const envSlides: EnvSlide[] = [
     position: '50% 55%',
   },
   {
-    id: 'env-7',
+    id: 'env-5',
     src: '/images/env/dusk-05.jpg',
     width: 1477,
     height: 1108,
@@ -102,7 +79,7 @@ export const envSlides: EnvSlide[] = [
     position: '50% 55%',
   },
   {
-    id: 'env-8',
+    id: 'env-6',
     src: '/images/env/dusk-06.jpg',
     width: 1477,
     height: 1108,
@@ -113,7 +90,7 @@ export const envSlides: EnvSlide[] = [
     position: '50% 55%',
   },
   {
-    id: 'env-9',
+    id: 'env-7',
     src: '/images/env/dusk-07.jpg',
     width: 1477,
     height: 1108,
@@ -124,7 +101,7 @@ export const envSlides: EnvSlide[] = [
     position: '50% 55%',
   },
   {
-    id: 'env-10',
+    id: 'env-8',
     src: '/images/env/dusk-08.jpg',
     width: 1477,
     height: 1108,
@@ -135,7 +112,7 @@ export const envSlides: EnvSlide[] = [
     position: '50% 55%',
   },
   {
-    id: 'env-11',
+    id: 'env-9',
     src: '/images/env/dusk-09.jpg',
     width: 1477,
     height: 1108,
@@ -144,6 +121,29 @@ export const envSlides: EnvSlide[] = [
     caption: '沿著小港大平路行駛即可看見亮燈的哄哄香大招牌，順著箭頭轉入即達。',
     alt: '大平路旁亮起燈光的哄哄香甕缸雞大型路邊招牌',
     position: '50% 52%',
+  },
+  {
+    id: 'env-10',
+    src: '/images/env/night-01.jpg',
+    width: 1477,
+    height: 1108,
+    period: '夜間氛圍',
+    title: '夜色紅燈籠與庭園燈串',
+    caption: '入夜後暖黃燈串與紅燈籠點亮庭園，大坪頂微風徐徐，最適合與親友舉杯暢談。',
+    alt: '哄哄香甕缸雞夜間點亮燈串與紅燈籠的半戶外餐廳全景',
+    position: '50% 55%',
+  },
+  {
+    id: 'env-11',
+    src: '/images/env/night-02.jpg',
+    width: 1108,
+    height: 1477,
+    period: '夜間氛圍',
+    title: '微風徐徐的夜間半戶外木桌',
+    caption: '晚風吹拂、燈火通明的半戶外座位，三五好友點一隻烤雞配熱炒最對味。',
+    alt: '夜間燈光明亮的半戶外木桌座位區',
+    position: '50% 50%',
+    portrait: true,
   },
 ]
 
