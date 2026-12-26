@@ -231,3 +231,140 @@ export const banquetDishes: BanquetDish[] = [
   },
 ]
 
+export interface TakeawayPhoto {
+  src: string
+  width: number
+  height: number
+  tag: string
+  alt: string
+  position: string
+}
+
+/** 外帶手扒烤雞實拍（來源：referanceAssets/外帶手扒考雞） */
+export const takeawayPhotos: TakeawayPhoto[] = [
+  {
+    src: '/images/takeaway/chicken.jpg',
+    width: 1108,
+    height: 1477,
+    tag: '現烤全雞・錫箔鎖汁',
+    alt: '剛出爐整隻金黃油亮的外帶手扒甕缸烤雞',
+    position: '50% 52%',
+  },
+  {
+    src: '/images/takeaway/box.jpg',
+    width: 1108,
+    height: 1477,
+    tag: '喜氣大紅・手提禮盒',
+    alt: '哄哄香甕缸雞大紅色品牌手提外帶禮盒',
+    position: '50% 45%',
+  },
+]
+
+/** 單點熱炒菜色實拍介紹（來源：referanceAssets/單點菜色，採圓形輪廓裁切展示） */
+export const alaCarteDishes: BanquetDish[] = [
+  {
+    name: '哄哄香豆腐（鐵板）',
+    desc: '滋滋作響冒熱氣的嫩豆腐裹滿醬香，配飯必點招牌。',
+    src: '/images/alacarte/ac-01.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 56%',
+  },
+  {
+    name: '蔥爆嫩牛肉',
+    desc: '大火快炒鎖住肉汁，青蔥與洋蔥香氣撲鼻下飯。',
+    src: '/images/alacarte/ac-02.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 50%',
+  },
+  {
+    name: '蔭豉海鮮蚵',
+    desc: '飽滿鮮蚵搭滑嫩豆腐與古早味豆豉，鹹香濃郁。',
+    src: '/images/alacarte/ac-03.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 52%',
+  },
+  {
+    name: '塔香蚵仔酥',
+    desc: '金黃酥脆鮮蚵佐香酥九層塔與古早味蝦餅、胡椒鹽。',
+    src: '/images/alacarte/ac-04.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 48%',
+  },
+  {
+    name: '金沙酥炸中卷',
+    desc: '鮮彈中卷酥炸裹上鹹蛋黃金沙，鹹香涮嘴超下酒。',
+    src: '/images/alacarte/ac-05.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 50%',
+  },
+  {
+    name: '三杯杏鮑菇',
+    desc: '老薑片、麻油與九層塔收汁入味，厚切多汁彈牙。',
+    src: '/images/alacarte/ac-06.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 54%',
+  },
+  {
+    name: '月亮蝦餅',
+    desc: '外皮金黃薄脆、內餡飽滿彈牙，搭配酸甜泰式沾醬。',
+    src: '/images/alacarte/ac-07.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 52%',
+  },
+  {
+    name: '柴魚炸豆腐',
+    desc: '酥炸雞蛋豆腐淋上甘醇醬汁，鋪滿舞動柴魚與蔥花。',
+    src: '/images/alacarte/ac-08.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 52%',
+  },
+  {
+    name: '香炸銀魚',
+    desc: '酥脆鮮香小銀魚搭配繽紛蝦餅與胡椒鹽，大人小孩都愛。',
+    src: '/images/alacarte/ac-09.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 48%',
+  },
+  {
+    name: '古早味雞油麵線',
+    desc: '拌入烤雞滴落精華雞油、蒜酥與油蔥，滑順濃香。',
+    src: '/images/alacarte/ac-10.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 50%',
+  },
+  {
+    name: '涼拌過貓沙拉',
+    desc: '脆嫩翠綠過貓淋上滑順美乃滋與香酥花生粉，清爽開胃。',
+    src: '/images/alacarte/ac-11.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 50%',
+  },
+  {
+    name: '破布子炒龍鬚菜',
+    desc: '大火快炒保留龍鬚菜清脆鮮甜，佐甘醇樹子提味。',
+    src: '/images/alacarte/ac-12.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 52%',
+  },
+  {
+    name: '脆筍肚片湯',
+    desc: '慢熬乳白鮮甜湯頭，軟嫩豬肚搭爽脆筍片溫潤解膩。',
+    src: '/images/alacarte/ac-13.jpg',
+    width: 1108,
+    height: 1477,
+    position: '50% 54%',
+  },
+]
+
