@@ -263,6 +263,14 @@ export const takeawayPhotos: TakeawayPhoto[] = [
 /** 單點熱炒菜色實拍介紹（來源：referanceAssets/單點菜色，採圓形輪廓裁切展示） */
 export const alaCarteDishes: BanquetDish[] = [
   {
+    name: '古法甕缸雞（全雞）',
+    desc: '整隻金黃酥亮現烤出爐，隨附防燙手扒手套與特調胡椒鹽。',
+    src: '/images/alacarte/ac-14.jpg',
+    width: 864,
+    height: 1152,
+    position: '50% 45%',
+  },
+  {
     name: '哄哄香豆腐（鐵板）',
     desc: '滋滋作響冒熱氣的嫩豆腐裹滿醬香，配飯必點招牌。',
     src: '/images/alacarte/ac-01.jpg',
@@ -349,6 +357,22 @@ export const alaCarteDishes: BanquetDish[] = [
     width: 1108,
     height: 1477,
     position: '50% 50%',
+  },
+  {
+    name: '冷筍沙拉',
+    desc: '爽脆清甜涼筍淋上經典美乃滋與繽紛巧克力米，消暑解膩。',
+    src: '/images/alacarte/ac-16.jpg',
+    width: 784,
+    height: 803,
+    position: '48% 50%',
+  },
+  {
+    name: '鹹蛋炒苦瓜',
+    desc: '白玉苦瓜清脆回甘，裹上濃香鹹蛋黃與蔥花，經典下飯。',
+    src: '/images/alacarte/ac-15.jpg',
+    width: 797,
+    height: 855,
+    position: '48% 50%',
   },
   {
     name: '破布子炒龍鬚菜',
