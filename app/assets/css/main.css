@@ -1646,7 +1646,7 @@ h2::after {
   opacity: 1;
 }
 
-.dish-panel {
+.dish-tab-panels .dish-panel {
   display: none;
 }
 

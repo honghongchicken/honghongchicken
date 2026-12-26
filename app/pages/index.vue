@@ -730,13 +730,13 @@ useHead({
               <input id="dish-tab-banquet" type="radio" name="dish-gallery-tab" class="dish-radio" checked>
               <input id="dish-tab-alacarte" type="radio" name="dish-gallery-tab" class="dish-radio">
 
-              <div class="dish-tab-bar" role="tablist" aria-label="切換合菜與單點菜色實拍">
+              <div class="dish-tab-bar" role="tablist" aria-label="切換合菜菜色與單點熱炒實拍">
                 <label for="dish-tab-banquet" class="dish-tab-btn">
-                  <strong>合菜菜色樣式</strong>
+                  <strong>合菜菜色</strong>
                   <span>{{ banquetDishes.length }} 道</span>
                 </label>
                 <label for="dish-tab-alacarte" class="dish-tab-btn">
-                  <strong>單點熱炒實拍</strong>
+                  <strong>單點熱炒</strong>
                   <span>{{ alaCarteDishes.length }} 道</span>
                 </label>
               </div>
