@@ -2,7 +2,7 @@
 import { store } from '~/data/store'
 import { media } from '~/data/media'
 import { menu, type DishCategory } from '~/data/menu'
-import { envSlides, banquetDishes } from '~/data/gallery'
+import { envSlides, banquetDishes, alaCarteDishes, takeawayPhotos } from '~/data/gallery'
 import { festiveEvents } from '~/data/festive'
 
 const site = useSiteConfig()
@@ -689,32 +689,100 @@ useHead({
             </div>
           </article>
 
-          <!-- 辦桌合菜・圓形輪廓菜色樣式介紹 -->
+          <!-- 外帶手扒烤雞專區 -->
+          <article class="takeaway-card">
+            <div class="takeaway-copy">
+              <span class="takeaway-badge">外帶人氣王・禮盒包裝</span>
+              <h3>外帶手扒烤雞，熱騰騰帶回家</h3>
+              <p>
+                剛出爐的整隻古法原木甕缸雞，以錫箔紙完整鎖住金黃脆皮與鮮甜肉汁，裝入喜氣大紅品牌手提禮盒。無論家庭加菜、露營野餐或節慶送禮都體面大方，建議提前來電預訂，到店免久候！
+              </p>
+              <a class="btn btn--primary" :href="`tel:${store.phones[0]!.tel}`">
+                來電預訂外帶烤雞（{{ store.phones[0]!.label }}）
+              </a>
+            </div>
+            <div class="takeaway-photos">
+              <figure v-for="photo in takeawayPhotos" :key="photo.src" class="takeaway-photo">
+                <NuxtImg
+                  :src="photo.src"
+                  :width="photo.width"
+                  :height="photo.height"
+                  :alt="photo.alt"
+                  :style="{ objectPosition: photo.position }"
+                  format="webp"
+                  sizes="320px md:360px"
+                  loading="lazy"
+                />
+                <figcaption>{{ photo.tag }}</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- 菜色實拍樣式一覽（純 CSS 零 JS 切換：合菜菜色樣式 ／ 單點熱炒實拍） -->
           <div class="dish-showcase">
             <div class="dish-showcase-head">
-              <span class="dish-showcase-kicker">BANQUET DISHES</span>
-              <h3>合菜菜色樣式一覽</h3>
-              <p>實拍呈現十道豐盛聚餐與辦桌經典料理，歡迎依人數與預算來電客製合菜。</p>
+              <span class="dish-showcase-kicker">REAL DISH GALLERY</span>
+              <h3>菜色實拍樣式一覽</h3>
+              <p>原汁原味呈現辦桌合菜與人氣單點熱炒實拍，點擊切換瀏覽。</p>
             </div>
-            <ul class="dish-circle-grid">
-              <li v-for="dish in banquetDishes" :key="dish.name" class="dish-circle-card">
-                <div class="dish-circle-frame">
-                  <NuxtImg
-                    :src="dish.src"
-                    :width="dish.width"
-                    :height="dish.height"
-                    :alt="dish.name"
-                    class="dish-circle-img"
-                    :style="{ objectPosition: dish.position }"
-                    format="webp"
-                    sizes="180px md:240px"
-                    loading="lazy"
-                  />
-                </div>
-                <h4>{{ dish.name }}</h4>
-                <p>{{ dish.desc }}</p>
-              </li>
-            </ul>
+
+            <div class="dish-tabs">
+              <input id="dish-tab-banquet" type="radio" name="dish-gallery-tab" class="dish-radio" checked>
+              <input id="dish-tab-alacarte" type="radio" name="dish-gallery-tab" class="dish-radio">
+
+              <div class="dish-tab-bar" role="tablist" aria-label="切換合菜與單點菜色實拍">
+                <label for="dish-tab-banquet" class="dish-tab-btn">
+                  <strong>合菜菜色樣式</strong>
+                  <span>{{ banquetDishes.length }} 道</span>
+                </label>
+                <label for="dish-tab-alacarte" class="dish-tab-btn">
+                  <strong>單點熱炒實拍</strong>
+                  <span>{{ alaCarteDishes.length }} 道</span>
+                </label>
+              </div>
+
+              <div class="dish-tab-panels">
+                <ul class="dish-circle-grid dish-panel dish-panel--banquet">
+                  <li v-for="dish in banquetDishes" :key="dish.name" class="dish-circle-card">
+                    <div class="dish-circle-frame">
+                      <NuxtImg
+                        :src="dish.src"
+                        :width="dish.width"
+                        :height="dish.height"
+                        :alt="dish.name"
+                        class="dish-circle-img"
+                        :style="{ objectPosition: dish.position }"
+                        format="webp"
+                        sizes="180px md:240px"
+                        loading="lazy"
+                      />
+                    </div>
+                    <h4>{{ dish.name }}</h4>
+                    <p>{{ dish.desc }}</p>
+                  </li>
+                </ul>
+
+                <ul class="dish-circle-grid dish-panel dish-panel--alacarte">
+                  <li v-for="dish in alaCarteDishes" :key="dish.name" class="dish-circle-card">
+                    <div class="dish-circle-frame">
+                      <NuxtImg
+                        :src="dish.src"
+                        :width="dish.width"
+                        :height="dish.height"
+                        :alt="dish.name"
+                        class="dish-circle-img"
+                        :style="{ objectPosition: dish.position }"
+                        format="webp"
+                        sizes="180px md:240px"
+                        loading="lazy"
+                      />
+                    </div>
+                    <h4>{{ dish.name }}</h4>
+                    <p>{{ dish.desc }}</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
 
           <!-- 分類菜單 -->
